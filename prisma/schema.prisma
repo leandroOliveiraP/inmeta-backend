@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Employee {
+  id           Int                        @id @default(autoincrement())
+  name         String
+  cpf          String                     @unique
+  hiredAt      DateTime                   @default(now())
+  documents    Document[]
+  requirements EmployeeDocumentRequirement[]
+}
+
+model DocumentType {
+  id           Int                        @id @default(autoincrement())
+  name         String                     @unique
+  requirements EmployeeDocumentRequirement[]
+  documents    Document[]
+}
+
+model EmployeeDocumentRequirement {
+  id              Int          @id @default(autoincrement())
+  employeeId      Int
+  documentTypeId  Int
+  required        Boolean      @default(true)
+
+  employee        Employee     @relation(fields: [employeeId], references: [id])
+  documentType    DocumentType @relation(fields: [documentTypeId], references: [id])
+
+  @@unique([employeeId, documentTypeId])
+}
+
+model Document {
+  id             Int          @id @default(autoincrement())
+  name           String
+  status         String       // 'SENT'
+  uploadedAt     DateTime?    @default(now())
+  employeeId     Int
+  documentTypeId Int
+
+  employee       Employee     @relation(fields: [employeeId], references: [id])
+  documentType   DocumentType @relation(fields: [documentTypeId], references: [id])
+}
