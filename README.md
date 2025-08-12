@@ -23,9 +23,7 @@ Tecnologias Utilizadas
 
     Prisma ORM para comunicação com o banco de dados
 
-    SQLite como banco padrão (pode ser trocado por outro relacional)
-
-    Jest para testes automatizados
+    SQLite como banco padrão
 
     ESLint e Prettier para padronização
 
